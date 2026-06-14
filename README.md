@@ -19,9 +19,23 @@ Copy `.env.example` to `.env` and fill in secrets. The `.env` file is gitignored
 | Variable | Description |
 |----------|-------------|
 | `PORT` | App port (default `5000`) |
+| `DATABASE_URL` | MySQL connection (`rsi-website` schema on VPS) |
 | `API_KEY` | API key for protected routes |
 | `SMTP_*` | Mail sender (Hostinger) |
 | `VPS_*` | Deploy target on VPS |
+
+## Database (Prisma + MySQL)
+
+Schema: **`rsi-website`** on the VPS MySQL instance.
+
+```bash
+npm run prisma:generate   # generate client after schema changes
+npm run prisma:migrate    # create/apply migrations (dev)
+npm run prisma:push       # push schema without migration files
+npm run prisma:studio     # GUI explorer
+```
+
+On the VPS, use `127.0.0.1` in `DATABASE_URL`. For local dev against remote MySQL, use the VPS IP (see comment in `.env`).
 
 ## VPS — nginx reverse proxy
 
@@ -57,6 +71,7 @@ After pushing to GitHub and cloning on VPS at `/rsi-eng-backend`:
 
 ```bash
 npm install
+npx prisma generate
 npm run build
 pm2 start ecosystem.config.js
 pm2 save

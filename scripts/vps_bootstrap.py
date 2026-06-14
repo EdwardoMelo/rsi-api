@@ -53,6 +53,7 @@ mkdir -p "{PROJECT_PATH}"
 cd "{PROJECT_PATH}"
 tar -xzf /tmp/rsi-eng-backend.tar.gz
 npm install
+npx prisma generate
 npm run build
 if pm2 describe "{PM2_NAME}" >/dev/null 2>&1; then
   pm2 restart "{PM2_NAME}"

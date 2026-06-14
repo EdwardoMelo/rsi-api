@@ -47,6 +47,7 @@ else
   cd "{PROJECT_PATH}"
 fi
 npm install
+npx prisma generate
 npm run build
 if pm2 describe "{PM2_NAME}" >/dev/null 2>&1; then
   pm2 restart "{PM2_NAME}"
