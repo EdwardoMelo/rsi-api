@@ -26,13 +26,17 @@ export class FirebaseService implements OnModuleInit {
     const googleCredentials = process.env.GOOGLE_APPLICATION_CREDENTIALS;
 
     if (googleCredentials) {
+      const credentialsPath = resolve(process.cwd(), googleCredentials);
+
+      const serviceAccount = JSON.parse(
+        readFileSync(credentialsPath, 'utf8'),
+      ) as ServiceAccount;
+
       initializeApp({
-        credential: applicationDefault(),
+        credential: cert(serviceAccount),
         storageBucket,
       });
-      this.logger.log(
-        'Firebase Admin initialized via GOOGLE_APPLICATION_CREDENTIALS',
-      );
+      this.logger.log('Firebase Admin initialized with service account file');
     } else if (serviceAccountPath) {
       const absolutePath = resolve(process.cwd(), serviceAccountPath);
 

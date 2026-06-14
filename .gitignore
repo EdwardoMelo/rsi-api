@@ -2,6 +2,7 @@ node_modules
 dist
 .env
 .env.local
+credentials/firebase/*.json
 firebase-service-account.json
 *.log
 coverage
